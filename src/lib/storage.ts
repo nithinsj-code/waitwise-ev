@@ -9,7 +9,7 @@ import defaultHourlyArrivals from "@/data/hourlyArrivals.json";
 import { COIMBATORE_CENTER, DEFAULT_CONFIG } from "./calculations";
 
 const STORAGE_KEYS = {
-  stations: "waitwise_ev_stations_v3",
+  stations: "waitwise_ev_stations_v4",
   rider: "waitwise_ev_rider_v1",
   hourlyArrivals: "waitwise_ev_hourly_arrivals_v1",
   waitLogs: "waitwise_ev_wait_logs_v1",
