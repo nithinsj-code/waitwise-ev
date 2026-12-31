@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import { ClipboardList, Map, SlidersHorizontal, Zap } from "lucide-react";
+import { ClipboardList, Map, SlidersHorizontal } from "lucide-react";
 import type {
   HourlyArrivalSample,
   RiderInput,
@@ -170,9 +170,13 @@ export default function WaitWiseApp() {
       <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-green-600 text-white shadow-sm">
-              <Zap className="h-5 w-5" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="WaitWise EV logo"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-xl border border-green-100 bg-white object-contain p-0.5 shadow-sm"
+            />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-bold tracking-tight text-gray-900">
