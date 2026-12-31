@@ -11,6 +11,12 @@ interface RiderInputsProps {
   onChange: (next: RiderInput) => void;
   isAtDefaultOrigin: boolean;
   onResetOrigin: () => void;
+  vehicleFilter: "all" | "scooter" | "car";
+  onVehicleFilterChange: (next: "all" | "scooter" | "car") => void;
+  brandFilter: string;
+  onBrandFilterChange: (next: string) => void;
+  brandOptions: Array<{ brand: string; count: number }>;
+  totalMatchingCount: number;
 }
 
 export default function RiderInputs({
@@ -18,6 +24,12 @@ export default function RiderInputs({
   onChange,
   isAtDefaultOrigin,
   onResetOrigin,
+  vehicleFilter,
+  onVehicleFilterChange,
+  brandFilter,
+  onBrandFilterChange,
+  brandOptions,
+  totalMatchingCount,
 }: RiderInputsProps) {
   const [showAssumptions, setShowAssumptions] = useState(false);
 
@@ -147,6 +159,53 @@ export default function RiderInputs({
         <p className="mt-0.5 text-[11px] text-green-700/80">
           {rider.rangeAt100Km} km × {rider.currentPct}% × 0.8 buffer
         </p>
+      </div>
+
+      {/* Vehicle & Brand Filters */}
+      <div className="space-y-2 border-t border-gray-100 pt-3">
+        <div className="flex items-center justify-between text-xs font-medium text-gray-700">
+          <span>Station filters</span>
+          <span className="text-[11px] font-normal text-gray-500">
+            {totalMatchingCount} stations
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-1 rounded-lg border border-gray-200 bg-gray-50 p-1">
+          {(
+            [
+              { id: "all", label: "All" },
+              { id: "scooter", label: "Scooter" },
+              { id: "car", label: "Car" },
+            ] as const
+          ).map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => onVehicleFilterChange(opt.id)}
+              className={`rounded-md px-2 py-1 text-[11px] font-semibold transition ${
+                vehicleFilter === opt.id
+                  ? "bg-white text-green-700 shadow-sm"
+                  : "text-gray-600 hover:text-gray-900"
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+
+        <select
+          aria-label="Filter by brand or operator"
+          value={brandFilter}
+          onChange={(e) => onBrandFilterChange(e.target.value)}
+          className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-800 focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+        >
+          <option value="all">All brands / operators</option>
+          {brandOptions.map((item) => (
+            <option key={item.brand} value={item.brand}>
+              {item.brand} ({item.count})
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Location selector */}

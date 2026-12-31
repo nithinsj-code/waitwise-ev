@@ -25,6 +25,19 @@ export default function SimulationPanel({
   onResetAll,
 }: SimulationPanelProps) {
   const [selectedId, setSelectedId] = useState<string>(stations[0]?.id ?? "");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+
+  const filteredStations = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return stations.slice(0, 60);
+    return stations
+      .filter((s) =>
+        `${s.name} ${s.area} ${s.brand ?? ""} ${s.address ?? ""}`
+          .toLowerCase()
+          .includes(q)
+      )
+      .slice(0, 60);
+  }, [stations, searchQuery]);
 
   const station =
     stations.find((s) => s.id === selectedId) ?? stations[0] ?? null;
@@ -232,8 +245,15 @@ export default function SimulationPanel({
               Add
             </button>
           </div>
-          <div className="space-y-1">
-            {stations.map((s) => (
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search city, brand, name..."
+            className="mb-2 w-full rounded-lg border border-gray-300 px-2.5 py-1.5 text-xs focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+          />
+          <div className="max-h-[420px] space-y-1 overflow-y-auto pr-1">
+            {filteredStations.map((s) => (
               <button
                 key={s.id}
                 type="button"

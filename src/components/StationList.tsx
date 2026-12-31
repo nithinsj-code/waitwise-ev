@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { AlertTriangle, CheckCircle2, Clock, Zap } from "lucide-react";
 import type { StationEvaluation } from "@/lib/types";
 
@@ -32,6 +33,9 @@ export default function StationList({
   onSelectStation,
   onOpenDetail,
 }: StationListProps) {
+  const [visibleCount, setVisibleCount] = useState(60);
+  const shownReachable = reachable.slice(0, visibleCount);
+  const shownUnreachable = unreachable.slice(0, 20);
   return (
     <aside className="flex max-h-[calc(100vh-7.5rem)] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
       <div className="border-b border-gray-100 p-4 pb-3">
@@ -65,7 +69,8 @@ export default function StationList({
             </p>
           </div>
         ) : (
-          reachable.map((ev, idx) => {
+          <>
+          {shownReachable.map((ev, idx) => {
             const isBest = ev.station.id === bestStationId;
             const isSelected = ev.station.id === selectedStationId;
 
@@ -98,8 +103,13 @@ export default function StationList({
                       </h3>
                     </div>
                     <p className="mt-0.5 text-[11px] text-gray-500">
-                      {ev.station.area} ·{" "}
-                      {ev.isDirectRoadDistance ? "" : "~"}
+                      {ev.station.brand ? `${ev.station.brand} · ` : ""}
+                      {ev.station.vehicleType === "scooter"
+                        ? "2W"
+                        : ev.station.vehicleType === "both"
+                        ? "2W & 4W"
+                        : "4W"}{" "}
+                      · {ev.isDirectRoadDistance ? "" : "~"}
                       {ev.roadDistanceKm} km road · {ev.station.ports.length}{" "}
                       {ev.station.ports.length === 1 ? "port" : "ports"} ·{" "}
                       {ev.station.chargerKw} kW
@@ -164,17 +174,28 @@ export default function StationList({
                 </div>
               </div>
             );
-          })
+          })}
+          {reachable.length > visibleCount && (
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 60)}
+              className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+            >
+              Show more ({reachable.length - visibleCount} remaining)
+            </button>
+          )}
+          </>
         )}
 
         {/* Unreachable section */}
         {unreachable.length > 0 && (
           <div className="pt-2">
             <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-gray-400">
-              Out of reach ({unreachable.length})
+              Out of reach ({unreachable.length}
+              {unreachable.length > 20 ? ", showing nearest 20" : ""})
             </h3>
             <div className="space-y-2">
-              {unreachable.map((ev) => (
+              {shownUnreachable.map((ev) => (
                 <div
                   key={ev.station.id}
                   onClick={() => onSelectStation(ev.station.id)}

@@ -2,7 +2,7 @@
 
 WaitWise EV helps electric scooter riders in Tamil Nadu estimate the **expected wait at a charging station before they arrive**. Instead of picking the closest charger and guessing how long the queue will be, riders compare stations by **total trip time**: travel time + arrival wait + charging time.
 
-> **Important:** All wait times in this project are **simulated estimates, not live** data. Station records are sample datasets stored in JSON, and all edits and logs persist locally in the browser (`localStorage`).
+> **Important:** Station locations include **2,631 real Tamil Nadu stations** from the open [EV Charge India dataset](https://github.com/reclaimchennai/india-ev-charging-dataset) (ODbL v1.0) plus 2 reference test stations (**A** & **B**). However, **all wait times, occupancy, and queues are simulated estimates, not live** data. Edits and logs persist locally in the browser (`localStorage`).
 
 ---
 
@@ -91,7 +91,7 @@ src/
 │   ├── WaitLogPanel.tsx     # Actual vs. estimated wait logger and CSV export
 │   └── WaitWiseApp.tsx      # Client state orchestration and localStorage sync
 ├── data/
-│   ├── stations.json        # 8 sample stations around Coimbatore
+│   ├── stations.json        # 2,631 Tamil Nadu EV stations + reference Stations A & B
 │   └── hourlyArrivals.json  # Default hourly arrival rates (6 AM–10 PM)
 └── lib/
     ├── calculations.ts      # Pure EV formulas, queue simulator, CSV formatter
@@ -133,6 +133,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm start` | Serve the production build locally |
 
 ---
+
+## Data Attribution
+
+Station locations and operator metadata for Tamil Nadu are filtered from the **EV Charge India dataset** ([ev.reclaim.city](https://ev.reclaim.city) / [reclaimchennai/india-ev-charging-dataset](https://github.com/reclaimchennai/india-ev-charging-dataset)), made available under the **Open Database License (ODbL) v1.0**.
+
+Incorporates data from MG eHUB, BESCOM EV Mithra, ChargeZone, Kia/Numocity, Ather Grid, chargeMOD, Electriva, Relux Electric, Bolt.Earth, OpenChargeMap, OpenStreetMap (`© OpenStreetMap contributors`, ODbL), and MeeTicket.
 
 ## Assumptions & Limitations
 

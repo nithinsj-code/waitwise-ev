@@ -31,9 +31,12 @@ export interface Station {
    * case when evaluated from the default Coimbatore rider origin.
    */
   sampleRoadDistanceKm?: number;
-  isSample: true;
+  isSample: boolean;
+  brand?: string;
+  vehicleType?: "scooter" | "car" | "both";
   address?: string;
   notes?: string;
+  sources?: string[];
 }
 
 export interface RiderInput {

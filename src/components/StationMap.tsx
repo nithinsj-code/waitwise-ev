@@ -55,6 +55,7 @@ export default function StationMap({
       center: [riderLocation.lat, riderLocation.lng],
       zoom: 12,
       zoomControl: true,
+      preferCanvas: true,
     });
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -187,7 +188,7 @@ export default function StationMap({
       const popupHtml = `
         <div style="min-width:190px;line-height:1.4;">
           <div style="font-weight:700;font-size:13px;color:#111827;">${ev.station.name}</div>
-          <div style="font-size:11px;color:#6b7280;margin-bottom:6px;">${ev.station.area} · ${ev.station.chargerKw} kW · ${statusLabel}</div>
+          <div style="font-size:11px;color:#6b7280;margin-bottom:4px;">${ev.station.brand ? `<strong>${ev.station.brand}</strong> · ` : ""}${ev.station.area} · ${ev.station.chargerKw} kW · ${statusLabel}</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;margin-bottom:6px;">
             <div><span style="color:#6b7280;">Wait now:</span> <strong>${ev.wait.waitNowMin} min</strong></div>
             <div><span style="color:#6b7280;">On arrival:</span> <strong>${ev.wait.waitOnArrivalMin} min</strong></div>

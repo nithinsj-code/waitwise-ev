@@ -59,6 +59,8 @@ export default function WaitWiseApp() {
     "station-b"
   );
   const [detailStationId, setDetailStationId] = useState<string | null>(null);
+  const [vehicleFilter, setVehicleFilter] = useState<"all" | "scooter" | "car">("all");
+  const [brandFilter, setBrandFilter] = useState<string>("all");
 
   // Hydrate from localStorage on client mount.
   useEffect(() => {
@@ -69,12 +71,8 @@ export default function WaitWiseApp() {
     setHydrated(true);
   }, []);
 
-  // Persist edits to localStorage.
-  useEffect(() => {
-    if (!hydrated) return;
-    saveStations(stations);
-  }, [stations, hydrated]);
-
+  // Persist rider, arrivals, and logs to localStorage.
+  // Stations are persisted only when edited via Simulation Panel to avoid rewriting 2.6k entries unnecessarily.
   useEffect(() => {
     if (!hydrated) return;
     saveRiderInput(rider);
@@ -90,15 +88,56 @@ export default function WaitWiseApp() {
     saveWaitLogs(waitLogs);
   }, [waitLogs, hydrated]);
 
+  const handleStationsChange = (next: Station[]) => {
+    setStations(next);
+    saveStations(next);
+  };
+
+  const brandOptions = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const s of stations) {
+      if (
+        vehicleFilter !== "all" &&
+        s.vehicleType &&
+        s.vehicleType !== "both" &&
+        s.vehicleType !== vehicleFilter
+      ) {
+        continue;
+      }
+      const b = s.brand ?? "Other";
+      counts[b] = (counts[b] ?? 0) + 1;
+    }
+    return Object.entries(counts)
+      .map(([brand, count]) => ({ brand, count }))
+      .sort((a, b) => b.count - a.count);
+  }, [stations, vehicleFilter]);
+
+  const filteredStations = useMemo(() => {
+    return stations.filter((s) => {
+      if (
+        vehicleFilter !== "all" &&
+        s.vehicleType &&
+        s.vehicleType !== "both" &&
+        s.vehicleType !== vehicleFilter
+      ) {
+        return false;
+      }
+      if (brandFilter !== "all" && (s.brand ?? "Other") !== brandFilter) {
+        return false;
+      }
+      return true;
+    });
+  }, [stations, vehicleFilter, brandFilter]);
+
   const atDefaultOrigin = isAtOrigin(rider.location, COIMBATORE_CENTER);
   const reachKm = calculateReachKm(rider.rangeAt100Km, rider.currentPct);
 
   const ranking = useMemo(
     () =>
-      evaluateAndRankStations(stations, rider, {
+      evaluateAndRankStations(filteredStations, rider, {
         useSampleRoadDistance: atDefaultOrigin,
       }),
-    [stations, rider, atDefaultOrigin]
+    [filteredStations, rider, atDefaultOrigin]
   );
 
   // Keep selectedStationId valid.
@@ -211,6 +250,15 @@ export default function WaitWiseApp() {
                 onResetOrigin={() =>
                   setRider({ ...rider, location: { ...COIMBATORE_CENTER } })
                 }
+                vehicleFilter={vehicleFilter}
+                onVehicleFilterChange={(next) => {
+                  setVehicleFilter(next);
+                  setBrandFilter("all");
+                }}
+                brandFilter={brandFilter}
+                onBrandFilterChange={setBrandFilter}
+                brandOptions={brandOptions}
+                totalMatchingCount={filteredStations.length}
               />
             </div>
 
@@ -250,7 +298,7 @@ export default function WaitWiseApp() {
             stations={stations}
             rider={rider}
             hourlyArrivals={hourlyArrivals}
-            onStationsChange={setStations}
+            onStationsChange={handleStationsChange}
             onRiderChange={setRider}
             onHourlyArrivalsChange={setHourlyArrivals}
             onResetAll={handleResetAll}

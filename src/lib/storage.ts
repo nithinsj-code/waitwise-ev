@@ -9,7 +9,7 @@ import defaultHourlyArrivals from "@/data/hourlyArrivals.json";
 import { COIMBATORE_CENTER, DEFAULT_CONFIG } from "./calculations";
 
 const STORAGE_KEYS = {
-  stations: "waitwise_ev_stations_v1",
+  stations: "waitwise_ev_stations_v3",
   rider: "waitwise_ev_rider_v1",
   hourlyArrivals: "waitwise_ev_hourly_arrivals_v1",
   waitLogs: "waitwise_ev_wait_logs_v1",
@@ -68,6 +68,27 @@ export const LOCATION_PRESETS: LocationPreset[] = [
     region: "Coimbatore",
     lat: 11.0798,
     lng: 76.999,
+  },
+  {
+    id: "tiruppur",
+    name: "Tiruppur (Kumaran Road)",
+    region: "Tamil Nadu",
+    lat: 11.1085,
+    lng: 77.3411,
+  },
+  {
+    id: "erode",
+    name: "Erode (Perundurai Road)",
+    region: "Tamil Nadu",
+    lat: 11.341,
+    lng: 77.7172,
+  },
+  {
+    id: "salem",
+    name: "Salem (Five Roads)",
+    region: "Tamil Nadu",
+    lat: 11.6745,
+    lng: 78.1338,
   },
   {
     id: "chennai",
