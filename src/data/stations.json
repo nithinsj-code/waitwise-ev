@@ -1,0 +1,234 @@
+[
+  {
+    "id": "station-a",
+    "name": "Station A — Gandhipuram Hub (Sample)",
+    "area": "Gandhipuram",
+    "coordinates": {
+      "lat": 11.03755,
+      "lng": 76.9558
+    },
+    "chargerKw": 1.8,
+    "sampleRoadDistanceKm": 3,
+    "isSample": true,
+    "address": "100 Feet Road, Gandhipuram, Coimbatore",
+    "notes": "Reference test station A: 3 km road distance, 1 port, scooter at 30% targeting 70%.",
+    "ports": [
+      {
+        "id": "a-p1",
+        "label": "Port 1",
+        "occupant": {
+          "id": "a-s1",
+          "label": "Scooter #1",
+          "currentPct": 30,
+          "targetPct": 70
+        }
+      }
+    ],
+    "queue": []
+  },
+  {
+    "id": "station-b",
+    "name": "Station B — RS Puram Corner (Sample)",
+    "area": "RS Puram",
+    "coordinates": {
+      "lat": 11.0168,
+      "lng": 76.92056
+    },
+    "chargerKw": 1.8,
+    "sampleRoadDistanceKm": 5,
+    "isSample": true,
+    "address": "DB Road, RS Puram, Coimbatore",
+    "notes": "Reference test station B: 5 km road distance, 1 port, scooter at 70% targeting 80%.",
+    "ports": [
+      {
+        "id": "b-p1",
+        "label": "Port 1",
+        "occupant": {
+          "id": "b-s1",
+          "label": "Scooter #1",
+          "currentPct": 70,
+          "targetPct": 80
+        }
+      }
+    ],
+    "queue": []
+  },
+  {
+    "id": "station-c",
+    "name": "Station C — Race Course Green (Sample)",
+    "area": "Race Course",
+    "coordinates": {
+      "lat": 10.9985,
+      "lng": 76.9735
+    },
+    "chargerKw": 1.8,
+    "isSample": true,
+    "address": "Race Course Road, Coimbatore",
+    "notes": "Two ports with one free port for immediate charging.",
+    "ports": [
+      {
+        "id": "c-p1",
+        "label": "Port 1",
+        "occupant": {
+          "id": "c-s1",
+          "label": "Scooter #1",
+          "currentPct": 45,
+          "targetPct": 80
+        }
+      },
+      {
+        "id": "c-p2",
+        "label": "Port 2",
+        "occupant": null
+      }
+    ],
+    "queue": []
+  },
+  {
+    "id": "station-d",
+    "name": "Station D — Peelamedu Tech Park (Sample)",
+    "area": "Peelamedu",
+    "coordinates": {
+      "lat": 11.0285,
+      "lng": 77.0025
+    },
+    "chargerKw": 1.8,
+    "isSample": true,
+    "address": "Avinashi Road, Peelamedu, Coimbatore",
+    "notes": "Busy station with 2 occupied ports and 1 scooter waiting in queue.",
+    "ports": [
+      {
+        "id": "d-p1",
+        "label": "Port 1",
+        "occupant": {
+          "id": "d-s1",
+          "label": "Scooter #1",
+          "currentPct": 25,
+          "targetPct": 65
+        }
+      },
+      {
+        "id": "d-p2",
+        "label": "Port 2",
+        "occupant": {
+          "id": "d-s2",
+          "label": "Scooter #2",
+          "currentPct": 50,
+          "targetPct": 80
+        }
+      }
+    ],
+    "queue": [
+      {
+        "id": "d-q1",
+        "label": "Queued Scooter #1",
+        "currentPct": 40,
+        "targetPct": 70
+      }
+    ]
+  },
+  {
+    "id": "station-e",
+    "name": "Station E — Saibaba Colony Stop (Sample)",
+    "area": "Saibaba Colony",
+    "coordinates": {
+      "lat": 11.0268,
+      "lng": 76.9395
+    },
+    "chargerKw": 1.8,
+    "isSample": true,
+    "address": "NSR Road, Saibaba Colony, Coimbatore",
+    "notes": "Single free port close to the city centre.",
+    "ports": [
+      {
+        "id": "e-p1",
+        "label": "Port 1",
+        "occupant": null
+      }
+    ],
+    "queue": []
+  },
+  {
+    "id": "station-f",
+    "name": "Station F — Singanallur Depot (Sample)",
+    "area": "Singanallur",
+    "coordinates": {
+      "lat": 10.9965,
+      "lng": 77.026
+    },
+    "chargerKw": 3.3,
+    "isSample": true,
+    "address": "Trichy Road, Singanallur, Coimbatore",
+    "notes": "Faster 3.3 kW charger with two ports.",
+    "ports": [
+      {
+        "id": "f-p1",
+        "label": "Port 1",
+        "occupant": {
+          "id": "f-s1",
+          "label": "Scooter #1",
+          "currentPct": 20,
+          "targetPct": 80
+        }
+      },
+      {
+        "id": "f-p2",
+        "label": "Port 2",
+        "occupant": {
+          "id": "f-s2",
+          "label": "Scooter #2",
+          "currentPct": 60,
+          "targetPct": 90
+        }
+      }
+    ],
+    "queue": []
+  },
+  {
+    "id": "station-g",
+    "name": "Station G — Saravanampatti IT Corridor (Sample)",
+    "area": "Saravanampatti",
+    "coordinates": {
+      "lat": 11.0798,
+      "lng": 76.999
+    },
+    "chargerKw": 1.8,
+    "isSample": true,
+    "address": "Sathy Road, Saravanampatti, Coimbatore",
+    "notes": "North Coimbatore corridor; may be out of reach at very low battery.",
+    "ports": [
+      {
+        "id": "g-p1",
+        "label": "Port 1",
+        "occupant": {
+          "id": "g-s1",
+          "label": "Scooter #1",
+          "currentPct": 55,
+          "targetPct": 85
+        }
+      }
+    ],
+    "queue": []
+  },
+  {
+    "id": "station-h",
+    "name": "Station H — Pollachi Highway Plaza (Sample)",
+    "area": "Sundarapuram / Outskirts",
+    "coordinates": {
+      "lat": 10.905,
+      "lng": 76.976
+    },
+    "chargerKw": 1.8,
+    "isSample": true,
+    "address": "Pollachi Main Road, South Outskirts, Coimbatore",
+    "notes": "Farther south sample station to demonstrate out-of-reach filtering.",
+    "ports": [
+      {
+        "id": "h-p1",
+        "label": "Port 1",
+        "occupant": null
+      }
+    ],
+    "queue": []
+  }
+]

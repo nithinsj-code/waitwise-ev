@@ -1,0 +1,19 @@
+[
+  { "hour": 6, "label": "6 AM", "arrivalsPerHour": 0.4 },
+  { "hour": 7, "label": "7 AM", "arrivalsPerHour": 0.8 },
+  { "hour": 8, "label": "8 AM", "arrivalsPerHour": 1.3 },
+  { "hour": 9, "label": "9 AM", "arrivalsPerHour": 1.5 },
+  { "hour": 10, "label": "10 AM", "arrivalsPerHour": 1.1 },
+  { "hour": 11, "label": "11 AM", "arrivalsPerHour": 0.7 },
+  { "hour": 12, "label": "12 PM", "arrivalsPerHour": 0.6 },
+  { "hour": 13, "label": "1 PM", "arrivalsPerHour": 0.5 },
+  { "hour": 14, "label": "2 PM", "arrivalsPerHour": 0.6 },
+  { "hour": 15, "label": "3 PM", "arrivalsPerHour": 0.8 },
+  { "hour": 16, "label": "4 PM", "arrivalsPerHour": 1.1 },
+  { "hour": 17, "label": "5 PM", "arrivalsPerHour": 1.4 },
+  { "hour": 18, "label": "6 PM", "arrivalsPerHour": 1.7 },
+  { "hour": 19, "label": "7 PM", "arrivalsPerHour": 1.6 },
+  { "hour": 20, "label": "8 PM", "arrivalsPerHour": 1.2 },
+  { "hour": 21, "label": "9 PM", "arrivalsPerHour": 0.7 },
+  { "hour": 22, "label": "10 PM", "arrivalsPerHour": 0.4 }
+]
